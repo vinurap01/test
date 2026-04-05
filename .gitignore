@@ -1,0 +1,11 @@
+# Logs
+server.log
+server.err
+
+# Screenshots / probes (dev artefacts)
+*.png
+*.mjs
+
+# OS
+.DS_Store
+Thumbs.db

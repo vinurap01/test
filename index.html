@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No.18 — Hotels &amp; Private Members' Clubs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #000000;
+      --white:      #ffffff;
+      --gold:       #9a8660;
+      --gold-light: #c0a97a;
+      --cream:      #e8dfc8;
+      --dark-bg:    #0a0806;
+      --text-muted: rgba(255,255,255,0.55);
+    }
+
+    html { scroll-behavior: smooth; line-height: 1.15; -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 14px;
+      width: 100%;
+      min-width: 320px;
+      margin: auto;
+      overflow-x: hidden;
+    }
+
+    img { border-style: none; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(154,134,96,0.15);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo-mark {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .nav-logo-text {
+      font-family: Arial, sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.4;
+      border-left: 1px solid rgba(255,255,255,0.2);
+      padding-left: 0.75rem;
+      margin-left: 0.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-links a {
+      font-family: Arial, sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-book {
+      font-family: Arial, sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 0.65rem 1.5rem;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .nav-book:hover { background: var(--gold); border-color: var(--gold); }
+
+    /* ── Banner / Hero ── */
+    .Banner {
+      width: 100%;
+      max-height: 860px;
+      position: relative;
+      text-align: center;
+      margin: 0 auto;
+      overflow: hidden;
+      height: 100vh;
+      max-height: 860px;
+    }
+
+    .banner-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .banner-slide-active { display: block; }
+    .banner-slide-hidden { display: none; }
+
+    .Banner__item {
+      width: 100%;
+      height: 100%;
+      max-height: 860px;
+      object-fit: cover;
+    }
+
+    /* Full-width hero image placeholder using CSS art */
+    .banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-visual-1 {
+      background:
+        radial-gradient(ellipse at 68% 45%, rgba(154,134,96,0.18) 0%, transparent 40%),
+        radial-gradient(ellipse at 22% 60%, rgba(80,60,30,0.25) 0%, transparent 50%),
+        linear-gradient(160deg, #1a1209 0%, #0a0806 35%, #1c1508 65%, #050302 100%);
+    }
+
+    /* Interior art overlay – simulates hotel lobby photo */
+    .banner-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .banner-art::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 0;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 100%;
+      background:
+        linear-gradient(180deg, rgba(154,134,96,0.04) 0%, transparent 30%),
+        repeating-linear-gradient(90deg, transparent 0%, transparent 48%, rgba(154,134,96,0.04) 49%, rgba(154,134,96,0.04) 51%, transparent 52%),
+        linear-gradient(160deg, #2d1f0a 0%, #1a1005 35%, #3a2812 55%, #0d0805 100%);
+    }
+
+    /* Simulated artwork / painting on wall */
+    .banner-painting {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36%;
+      aspect-ratio: 3/4;
+      border: 3px solid rgba(154,134,96,0.4);
+      background: linear-gradient(135deg, #2a1808, #4a3018, #1e1008, #3c2810);
+      box-shadow: 0 0 80px rgba(0,0,0,0.9), inset 0 0 40px rgba(154,134,96,0.1);
+    }
+
+    .banner-painting::after {
+      content: '';
+      position: absolute;
+      inset: 8%;
+      background: radial-gradient(ellipse at 40% 35%, rgba(200,160,80,0.3), rgba(100,60,20,0.5) 50%, rgba(20,10,0,0.8));
+      border: 1px solid rgba(154,134,96,0.15);
+    }
+
+    .banner-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 30%;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 100%);
+    }
+
+    .banner-side-left {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 22%;
+      background: linear-gradient(90deg, rgba(10,6,4,0.95) 0%, transparent 100%);
+    }
+
+    .banner-side-right {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 22%;
+      background: linear-gradient(270deg, rgba(10,6,4,0.95) 0%, transparent 100%);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.55) 100%);
+    }
+
+    .banner-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .banner-eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 2rem;
+    }
+
+    .banner-headline {
+      font-family: Arial, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-align: center;
+      line-height: 2;
+      max-width: 700px;
+    }
+
+    .banner-headline span {
+      display: block;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.78em;
+      letter-spacing: 0.45em;
+      margin: 0.35rem 0;
+    }
+
+    .banner-dots {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.6rem;
+      z-index: 10;
+    }
+
+    .banner-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .banner-dot.active { background: var(--gold); }
+
+    .banner-arrows {
+      position: absolute;
+      bottom: 2.25rem;
+      right: 3rem;
+      display: flex;
+      gap: 0.75rem;
+      z-index: 10;
+    }
+
+    .banner-arrow {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .banner-arrow:hover { border-color: var(--gold); background: rgba(154,134,96,0.15); }
+
+    .banner-arrow svg {
+      width: 14px; height: 14px;
+      stroke: rgba(255,255,255,0.75);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ── Intro / Quote section ── */
+    .intro-section {
+      background: var(--white);
+      color: var(--black);
+      padding: 5.5rem 5rem;
+      text-align: center;
+    }
+
+    .intro-quote {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.55;
+      max-width: 780px;
+      margin: 0 auto 3.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    .intro-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .intro-col p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      line-height: 1.9;
+      color: #555;
+    }
+
+    .intro-col p + p { margin-top: 1rem; }
+
+    .intro-divider {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.15), transparent);
+      margin: 0 auto 3rem;
+    }
+
+    /* ── Curated Stays ── */
+    .curated {
+      background: var(--black);
+      padding: 5.5rem 3rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: Arial, sans-serif;
+      font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .curated-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .stay-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .stay-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.7s ease;
+    }
+
+    .stay-card:hover .stay-card-bg { transform: scale(1.07); }
+
+    .stay-bg-1 {
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(154,134,96,0.22) 0%, transparent 55%),
+        linear-gradient(160deg, #2d2010 0%, #1a1008 45%, #3a2815 70%, #0e0905 100%);
+    }
+    .stay-bg-2 {
+      background:
+        radial-gradient(ellipse at 40% 50%, rgba(60,80,60,0.3) 0%, transparent 55%),
+        linear-gradient(150deg, #1a2215 0%, #0e150a 45%, #253018 70%, #080c05 100%);
+    }
+    .stay-bg-3 {
+      background:
+        radial-gradient(ellipse at 55% 40%, rgba(80,70,50,0.25) 0%, transparent 50%),
+        linear-gradient(145deg, #221a0d 0%, #150e05 45%, #2e2210 70%, #0a0703 100%);
+    }
+    .stay-bg-4 {
+      background:
+        radial-gradient(ellipse at 45% 55%, rgba(50,60,80,0.2) 0%, transparent 55%),
+        linear-gradient(155deg, #151a20 0%, #0a0e15 45%, #1e2530 70%, #060810 100%);
+    }
+
+    /* Interior art elements for cards */
+    .stay-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stay-art-1::before {
+      content: '';
+      position: absolute;
+      top: 15%; left: 20%; right: 20%; bottom: 25%;
+      background: linear-gradient(135deg, rgba(180,140,70,0.12), rgba(100,70,30,0.18));
+      border: 1px solid rgba(154,134,96,0.15);
+    }
+
+    .stay-art-2::before {
+      content: '';
+      position: absolute;
+      top: 10%; left: 10%; right: 10%; bottom: 10%;
+      background: radial-gradient(ellipse at 40% 30%, rgba(120,160,100,0.1), transparent 60%);
+    }
+
+    .stay-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.85) 100%);
+    }
+
+    .stay-info {
+      position: absolute;
+      bottom: 1.75rem;
+      left: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .stay-country {
+      font-family: Arial, sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .stay-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .stay-type {
+      font-family: Arial, sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.3rem;
+    }
+
+    /* ── Our Houses ── */
+    .our-houses {
+      background: var(--dark-bg);
+      padding: 5.5rem 3rem;
+    }
+
+    .houses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1400px;
+      margin: 3.5rem auto 0;
+    }
+
+    .house-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .house-card:nth-child(1) { aspect-ratio: 4/3; }
+    .house-card:nth-child(2) { aspect-ratio: 4/3; }
+    .house-card:nth-child(3) { aspect-ratio: 4/3; }
+    .house-card:nth-child(4) { aspect-ratio: 16/9; grid-column: span 2; }
+    .house-card:nth-child(5) { aspect-ratio: 4/3; }
+
+    .house-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.7s ease;
+    }
+
+    .house-card:hover .house-bg { transform: scale(1.05); }
+
+    .house-bg-1 {
+      background:
+        radial-gradient(ellipse at 60% 40%, rgba(120,100,60,0.2) 0%, transparent 55%),
+        linear-gradient(155deg, #1e1a10 0%, #120e06 40%, #2a2214 65%, #0a0805 100%);
+    }
+    .house-bg-2 {
+      background:
+        radial-gradient(ellipse at 40% 50%, rgba(80,90,100,0.15) 0%, transparent 55%),
+        linear-gradient(145deg, #141820 0%, #0c1018 45%, #1c2430 65%, #080c14 100%);
+    }
+    .house-bg-3 {
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(130,110,70,0.18) 0%, transparent 50%),
+        linear-gradient(160deg, #221c0c 0%, #160e04 40%, #2e2410 65%, #0c0804 100%);
+    }
+    .house-bg-4 {
+      background:
+        radial-gradient(ellipse at 35% 55%, rgba(100,80,50,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 30%, rgba(60,80,60,0.15) 0%, transparent 45%),
+        linear-gradient(145deg, #1a1408 0%, #0e0a04 40%, #221a0c 65%, #080604 100%);
+    }
+    .house-bg-5 {
+      background:
+        radial-gradient(ellipse at 45% 45%, rgba(110,90,60,0.2) 0%, transparent 55%),
+        linear-gradient(150deg, #1c1610 0%, #100c06 40%, #261e12 65%, #0a0806 100%);
+    }
+
+    /* Exterior building art for house cards */
+    .house-art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .house-art::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%; right: 10%;
+      height: 70%;
+      background:
+        linear-gradient(180deg, transparent 0%, rgba(154,134,96,0.05) 100%);
+      border-top: 1px solid rgba(154,134,96,0.12);
+    }
+
+    .house-art::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 25%; right: 25%;
+      height: 45%;
+      background: rgba(0,0,0,0.3);
+      border-left: 1px solid rgba(154,134,96,0.08);
+      border-right: 1px solid rgba(154,134,96,0.08);
+      border-top: 1px solid rgba(154,134,96,0.08);
+    }
+
+    .house-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, transparent 40%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .house-info {
+      position: absolute;
+      bottom: 1.75rem;
+      left: 1.75rem;
+    }
+
+    .house-city {
+      font-family: Arial, sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .house-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+    }
+
+    /* ── Philosophy / Mid section ── */
+    .philosophy {
+      background: var(--black);
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .philosophy-text .section-label { text-align: left; }
+
+    .philosophy-text h2 {
+      font-family: Arial, sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+
+    .philosophy-text p {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      line-height: 1.95;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 1.2rem;
+    }
+
+    .philosophy-text .btn {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.85rem 2rem;
+      margin-top: 1rem;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .philosophy-text .btn:hover { background: var(--gold); border-color: var(--gold); }
+
+    .philosophy-visual {
+      position: relative;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    .philosophy-img {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(154,134,96,0.15) 0%, transparent 60%),
+        linear-gradient(155deg, #2a1e0e 0%, #160e04 40%, #3a2a14 65%, #0c0804 100%);
+    }
+
+    .philosophy-img::before {
+      content: '';
+      position: absolute;
+      top: 10%; left: 15%; right: 15%; bottom: 15%;
+      border: 1px solid rgba(154,134,96,0.2);
+      background: radial-gradient(ellipse at 45% 35%, rgba(180,150,90,0.08), transparent 65%);
+    }
+
+    /* ── Happenings / Editorial ── */
+    .happenings {
+      background: var(--dark-bg);
+      padding: 5.5rem 3rem;
+    }
+
+    .happenings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1300px;
+      margin: 3.5rem auto 0;
+    }
+
+    .happening-card {
+      cursor: pointer;
+    }
+
+    .happening-img {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .happening-img-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+    }
+
+    .happening-card:hover .happening-img-bg { transform: scale(1.05); }
+
+    .hap-bg-1 {
+      background: linear-gradient(145deg, #1e1508 0%, #120b04 45%, #2a1c0e 70%, #0a0602 100%);
+    }
+    .hap-bg-2 {
+      background: linear-gradient(155deg, #141e14 0%, #0c1410 45%, #1c2a1c 70%, #080e08 100%);
+    }
+    .hap-bg-3 {
+      background: linear-gradient(150deg, #1a1620 0%, #100e18 45%, #241e30 70%, #080610 100%);
+    }
+
+    .happening-tag {
+      font-family: Arial, sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .happening-title {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 0.8rem;
+    }
+
+    .happening-date {
+      font-family: Arial, sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── Membership CTA ── */
+    .membership {
+      background: var(--black);
+      padding: 6rem 5rem;
+      text-align: center;
+      border-top: 1px solid rgba(154,134,96,0.12);
+      border-bottom: 1px solid rgba(154,134,96,0.12);
+    }
+
+    .membership h2 {
+      font-family: Arial, sans-serif;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .membership p {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 560px;
+      margin: 0 auto 2.75rem;
+      line-height: 1.75;
+    }
+
+    .membership .btn-gold {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--gold);
+      padding: 1rem 2.75rem;
+      transition: background 0.25s;
+    }
+
+    .membership .btn-gold:hover { background: var(--gold-light); }
+
+    /* ── Footer ── */
+    footer {
+      background: #0a0806;
+      padding: 4rem 4rem 2.5rem;
+      border-top: 1px solid rgba(154,134,96,0.12);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-brand .nav-logo-mark {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-family: Arial, sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.85;
+      margin-top: 1rem;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-family: Arial, sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-col ul li a {
+      font-family: Arial, sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.25s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-family: Arial, sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-social a {
+      font-family: Arial, sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      transition: color 0.25s;
+    }
+
+    .footer-social a:hover { color: var(--gold); }
+
+    .footer-legal {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-legal a {
+      font-family: Arial, sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.25);
+      transition: color 0.25s;
+    }
+
+    .footer-legal a:hover { color: rgba(255,255,255,0.55); }
+
+    /* ── Scroll-to-top ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 42px; height: 42px;
+      background: rgba(154,134,96,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 100;
+    }
+
+    .scroll-top.visible { opacity: 1; }
+
+    .scroll-top svg {
+      width: 14px; height: 14px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">
+      <span class="nav-logo-mark">18</span>
+      <div class="nav-logo-text">No.<br>Collection</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#curated">Collection</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#houses">Our Houses</a></li>
+      <li><a href="#happenings">Happenings</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-book">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="Banner">
+    <div class="banner-slide banner-slide-active">
+      <div class="banner-bg hero-visual-1">
+        <div class="banner-art">
+          <div class="banner-painting"></div>
+          <div class="banner-side-left"></div>
+          <div class="banner-side-right"></div>
+          <div class="banner-floor"></div>
+        </div>
+        <div class="banner-overlay"></div>
+      </div>
+      <div class="banner-content">
+        <p class="banner-eyebrow">Est. 2012 &nbsp;&mdash;&nbsp; A Global Collection</p>
+        <h1 class="banner-headline">
+          World Class
+          <span>— Bespoke — Intelligent —</span>
+          Hotels &amp; Private Members' Clubs
+        </h1>
+      </div>
+    </div>
+
+    <!-- Slider controls -->
+    <div class="banner-dots">
+      <div class="banner-dot active" onclick="goToSlide(0)"></div>
+      <div class="banner-dot" onclick="goToSlide(1)"></div>
+      <div class="banner-dot" onclick="goToSlide(2)"></div>
+    </div>
+
+    <div class="banner-arrows">
+      <div class="banner-arrow" onclick="prevSlide()">
+        <svg viewBox="0 0 14 14"><polyline points="9,2 4,7 9,12"/></svg>
+      </div>
+      <div class="banner-arrow" onclick="nextSlide()">
+        <svg viewBox="0 0 14 14"><polyline points="5,2 10,7 5,12"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro / Quote -->
+  <section class="intro-section">
+    <div class="intro-divider"></div>
+    <p class="intro-quote">"A cosmopolitan condition? Built for humanists."</p>
+    <div class="intro-cols">
+      <div class="intro-col">
+        <p>No.18 is a curated collection of world-class hotels and private members' clubs, each chosen for its extraordinary character, cultural resonance, and commitment to the art of hospitality.</p>
+        <p>We believe that the finest travel experiences are born from an intimate understanding of place — the history, the people, and the particular spirit that makes each destination irreplaceable.</p>
+      </div>
+      <div class="intro-col">
+        <p>Every property in our collection has been selected by hand, bound together not by uniformity but by shared values: intelligence, beauty, and an unwavering dedication to the guest.</p>
+        <p>From grand urban palaces to discreet countryside retreats, No.18 represents the pinnacle of independent luxury hospitality across four continents.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Stays -->
+  <section class="curated" id="curated">
+    <div class="section-header">
+      <span class="section-label">Handpicked &amp; Verified</span>
+      <h2 class="section-title">Curated Stays</h2>
+    </div>
+    <div class="curated-grid">
+
+      <div class="stay-card">
+        <div class="stay-card-bg stay-bg-1">
+          <div class="stay-art stay-art-1"></div>
+        </div>
+        <div class="stay-overlay"></div>
+        <div class="stay-info">
+          <div class="stay-country">United Kingdom</div>
+          <div class="stay-name">The Connaught</div>
+          <div class="stay-type">Hotel</div>
+        </div>
+      </div>
+
+      <div class="stay-card">
+        <div class="stay-card-bg stay-bg-2">
+          <div class="stay-art stay-art-2"></div>
+        </div>
+        <div class="stay-overlay"></div>
+        <div class="stay-info">
+          <div class="stay-country">France</div>
+          <div class="stay-name">Hôtel de Crillon</div>
+          <div class="stay-type">Hotel</div>
+        </div>
+      </div>
+
+      <div class="stay-card">
+        <div class="stay-card-bg stay-bg-3">
+          <div class="stay-art stay-art-1"></div>
+        </div>
+        <div class="stay-overlay"></div>
+        <div class="stay-info">
+          <div class="stay-country">Italy</div>
+          <div class="stay-name">Villa d'Este</div>
+          <div class="stay-type">Private Villa</div>
+        </div>
+      </div>
+
+      <div class="stay-card">
+        <div class="stay-card-bg stay-bg-4">
+          <div class="stay-art stay-art-2"></div>
+        </div>
+        <div class="stay-overlay"></div>
+        <div class="stay-info">
+          <div class="stay-country">Japan</div>
+          <div class="stay-name">Aman Tokyo</div>
+          <div class="stay-type">Members' Club</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Our Houses -->
+  <section class="our-houses" id="houses">
+    <div class="section-header">
+      <span class="section-label">Our Portfolio</span>
+      <h2 class="section-title">Our Houses</h2>
+    </div>
+    <div class="houses-grid">
+
+      <div class="house-card">
+        <div class="house-bg house-bg-1">
+          <div class="house-art"></div>
+        </div>
+        <div class="house-overlay"></div>
+        <div class="house-info">
+          <div class="house-city">London</div>
+          <div class="house-name">No.18 Mayfair</div>
+        </div>
+      </div>
+
+      <div class="house-card">
+        <div class="house-bg house-bg-2">
+          <div class="house-art"></div>
+        </div>
+        <div class="house-overlay"></div>
+        <div class="house-info">
+          <div class="house-city">New York</div>
+          <div class="house-name">No.18 Fifth Avenue</div>
+        </div>
+      </div>
+
+      <div class="house-card">
+        <div class="house-bg house-bg-3">
+          <div class="house-art"></div>
+        </div>
+        <div class="house-overlay"></div>
+        <div class="house-info">
+          <div class="house-city">Paris</div>
+          <div class="house-name">No.18 Saint-Germain</div>
+        </div>
+      </div>
+
+      <div class="house-card">
+        <div class="house-bg house-bg-4">
+          <div class="house-art"></div>
+        </div>
+        <div class="house-overlay"></div>
+        <div class="house-info">
+          <div class="house-city">Istanbul</div>
+          <div class="house-name">No.18 Bosphorus</div>
+        </div>
+      </div>
+
+      <div class="house-card">
+        <div class="house-bg house-bg-5">
+          <div class="house-art"></div>
+        </div>
+        <div class="house-overlay"></div>
+        <div class="house-info">
+          <div class="house-city">Marrakech</div>
+          <div class="house-name">No.18 Medina</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section style="background:var(--black); padding:0;" id="philosophy">
+    <div class="philosophy">
+      <div class="philosophy-text">
+        <span class="section-label">Our Ethos</span>
+        <h2>Hospitality as a<br>Fine Art</h2>
+        <p>We exist at the intersection of architecture, culture, and human connection. Each property in the No.18 collection has been chosen not merely for its luxury, but for its capacity to transform — to offer the guest an experience that is genuinely irreplaceable.</p>
+        <p>Our curatorial team travels the world in search of spaces that carry meaning: buildings of historical significance, interiors of extraordinary beauty, locations of irreplaceable character. Hotels that understand that the room is only the beginning.</p>
+        <a href="#contact" class="btn">Discover More</a>
+      </div>
+      <div class="philosophy-visual">
+        <div class="philosophy-img"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Happenings -->
+  <section class="happenings" id="happenings">
+    <div class="section-header">
+      <span class="section-label">Stories &amp; Events</span>
+      <h2 class="section-title">Happenings</h2>
+    </div>
+    <div class="happenings-grid">
+
+      <div class="happening-card">
+        <div class="happening-img">
+          <div class="happening-img-bg hap-bg-1"></div>
+        </div>
+        <div class="happening-tag">Culture</div>
+        <div class="happening-title">An Evening with the Archives: The Private Collection of Mayfair</div>
+        <div class="happening-date">12 April 2026</div>
+      </div>
+
+      <div class="happening-card">
+        <div class="happening-img">
+          <div class="happening-img-bg hap-bg-2"></div>
+        </div>
+        <div class="happening-tag">Dining</div>
+        <div class="happening-title">Chef's Table: A Seasonal Collaboration in Saint-Germain</div>
+        <div class="happening-date">24 April 2026</div>
+      </div>
+
+      <div class="happening-card">
+        <div class="happening-img">
+          <div class="happening-img-bg hap-bg-3"></div>
+        </div>
+        <div class="happening-tag">Membership</div>
+        <div class="happening-title">New Membership Tier: The Grand Circle — Now Open</div>
+        <div class="happening-date">1 May 2026</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Membership CTA -->
+  <section class="membership" id="contact">
+    <span class="section-label">Exclusive Access</span>
+    <h2>Become a Member</h2>
+    <p>Join the No.18 collection and gain privileged access to every property in our portfolio, curated experiences, and the rare privilege of a life lived beautifully.</p>
+    <a href="#contact" class="btn-gold">Enquire Now</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="nav-logo-mark">18</span>
+        <p>A global collection of world-class hotels and private members' clubs, united by a commitment to exceptional hospitality and the art of living well.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collection</h4>
+        <ul>
+          <li><a href="#">Curated Stays</a></li>
+          <li><a href="#">Our Houses</a></li>
+          <li><a href="#">Private Members</a></li>
+          <li><a href="#">Gift Experiences</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Philosophy</a></li>
+          <li><a href="#">About No.18</a></li>
+          <li><a href="#">Happenings</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Reservations</a></li>
+          <li><a href="#">Membership Enquiries</a></li>
+          <li><a href="#">Corporate &amp; Events</a></li>
+          <li><a href="#">General Enquiries</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 No.18 Collection. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 14 14"><polyline points="2,9 7,4 12,9"/></svg>
+  </div>
+
+  <script>
+    // Simple banner slider
+    let currentSlide = 0;
+    const slides = [
+      {
+        bg: `
+          radial-gradient(ellipse at 68% 45%, rgba(154,134,96,0.18) 0%, transparent 40%),
+          radial-gradient(ellipse at 22% 60%, rgba(80,60,30,0.25) 0%, transparent 50%),
+          linear-gradient(160deg, #1a1209 0%, #0a0806 35%, #1c1508 65%, #050302 100%)
+        `,
+        eyebrow: 'Est. 2012 &nbsp;&mdash;&nbsp; A Global Collection',
+        headline: 'World Class',
+        sub: '— Bespoke — Intelligent —',
+        sub2: "Hotels &amp; Private Members' Clubs"
+      },
+      {
+        bg: `
+          radial-gradient(ellipse at 30% 55%, rgba(60,80,100,0.2) 0%, transparent 50%),
+          radial-gradient(ellipse at 75% 30%, rgba(80,60,30,0.18) 0%, transparent 45%),
+          linear-gradient(145deg, #0e1418 0%, #060c10 40%, #161e28 65%, #04080e 100%)
+        `,
+        eyebrow: 'New York &nbsp;&mdash;&nbsp; Fifth Avenue',
+        headline: 'No.18',
+        sub: '— Fifth Avenue —',
+        sub2: 'Now Open — Winter 2026'
+      },
+      {
+        bg: `
+          radial-gradient(ellipse at 55% 40%, rgba(120,90,40,0.22) 0%, transparent 50%),
+          radial-gradient(ellipse at 25% 65%, rgba(80,60,20,0.18) 0%, transparent 45%),
+          linear-gradient(155deg, #201808 0%, #120e04 40%, #2c2010 65%, #0a0804 100%)
+        `,
+        eyebrow: 'Istanbul &nbsp;&mdash;&nbsp; Bosphorus',
+        headline: 'No.18',
+        sub: '— Bosphorus —',
+        sub2: 'The New Crown Jewel of Istanbul'
+      }
+    ];
+
+    function renderSlide(i) {
+      const s = slides[i];
+      const bannerBg = document.querySelector('.banner-bg');
+      bannerBg.style.background = s.bg;
+      document.querySelector('.banner-eyebrow').innerHTML = s.eyebrow;
+      const hl = document.querySelector('.banner-headline');
+      hl.innerHTML = `${s.headline}<span>${s.sub}</span>${s.sub2}`;
+      document.querySelectorAll('.banner-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === i);
+      });
+    }
+
+    function goToSlide(i) {
+      currentSlide = i;
+      renderSlide(i);
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      goToSlide((currentSlide + slides.length - 1) % slides.length);
+    }
+
+    // Auto-advance every 5s
+    setInterval(nextSlide, 5000);
+
+    // Scroll-to-top visibility
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+  </script>
+</body>
+</html>
